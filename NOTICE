@@ -1,0 +1,35 @@
+FretForge 0.2.0
+Copyright (c) 2026 Forest
+License: GNU General Public License v3.0 (see LICENSE)
+Source: https://github.com/NaustudentX18/fretforge
+
+FretForge bundles unmodified release binaries of the YAGCC firmware for
+Raspberry Pi Pico 2 / Pico 2 W (assets/firmware/yagcc-pico2.uf2 and
+yagcc-pico2_w.uf2), (c) Cr4zySh4rk, licensed under GPL-3.0.
+Source: https://github.com/Cr4zySh4rk/YAGCC
+Pinned source revision: 3f1800bf64450c59f42d6cfb599a4672c3da5751 (v0.58)
+Firmware version endpoint: https://cr4zysh4rk.github.io/YAGCC/firmware.json
+Bundled UF2 sha256 (official v0.58 site builds, fetched 2026-12-20):
+  yagcc-pico2.uf2    224768 B  c625e874aafe75417ac07c4fd4918656c902fdec249e0a9516a19f7d98607d39
+  yagcc-pico2_w.uf2  931328 B  c8caa24e08ef50c3ace3eb285024d4627bfa74e7a873b22288af39c405d687dd
+
+The YAGCC wire protocol implementation in src/core and src/platform/picoboot
+was written independently from the open YAGCC source and documentation for
+interoperability, and is therefore distributed under GPL-3.0 with FretForge.
+
+Third-party libraries (linked dynamically or statically as built):
+- LVGL 9.5.0 (MIT)
+- SDL2 (zlib license, desktop build only)
+- libpng (PNG Reference Library license)
+- FreeType (FreeType Project License / GPLv2 with font exception)
+- zlib (zlib license)
+- libusb-1.0 (LGPL-2.1+)
+- libc/libstdc++/pthreads (system libraries)
+
+Hardware reference: Polybar System by Three Pieces Controllers.
+The application contains original text and code only; hardware guide
+references may point to the upstream Polybar project documentation
+(CC BY-NC-SA 4.0). No Polybar STL/CAD files are bundled.
+
+This application is an independent project and is not affiliated with
+M5Stack, Three Pieces Controllers, or the YAGCC author.

@@ -1,0 +1,77 @@
+# Packaging and install layout for the Cardputer Zero Debian build.
+include(GNUInstallDirs)
+
+set(APP_DISPLAY_NAME "FretForge" CACHE STRING "Human-readable application name")
+set(APP_DEBIAN_REVISION "rev1" CACHE STRING "Debian package revision suffix")
+set(APP_DEBIAN_ARCHITECTURE "arm64" CACHE STRING "Debian package architecture")
+set(APP_MAINTAINER "Forest <forest@fretforge.local>" CACHE STRING "Debian package maintainer")
+set(APP_PACKAGE_DESCRIPTION "Polybar guitar workshop for Cardputer Zero" CACHE STRING "Debian package summary")
+
+set(APP_GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/package")
+file(MAKE_DIRECTORY "${APP_GENERATED_DIR}")
+
+configure_file(
+    "${CMAKE_CURRENT_LIST_DIR}/templates/app.desktop.in"
+    "${APP_GENERATED_DIR}/${PROJECT_NAME}.desktop"
+    @ONLY
+)
+
+set(APP_POSTINST "${APP_GENERATED_DIR}/postinst")
+file(WRITE "${APP_POSTINST}"
+"#!/bin/sh\nset -e\nif command -v udevadm >/dev/null 2>&1; then\n    udevadm control --reload-rules 2>/dev/null || true\n    udevadm trigger --subsystem-match=usb 2>/dev/null || true\nfi\nexit 0\n")
+file(CHMOD "${APP_POSTINST}" PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
+
+install(TARGETS ${APP_NAME}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+# Firmware and license notices used by the flash wizard at runtime.
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/assets/firmware/"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/${APP_NAME}/firmware"
+    PATTERN ".DS_Store" EXCLUDE
+)
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/assets/images/fretforge.png"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/${APP_NAME}/images"
+)
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/assets/images/fretforge_100.png"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/APPLaunch/share/images"
+    RENAME "fretforge.png"
+)
+install(FILES "${APP_GENERATED_DIR}/${PROJECT_NAME}.desktop"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/APPLaunch/applications"
+)
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/udev/70-fretforge.rules"
+    DESTINATION "${CMAKE_INSTALL_LIBDIR}/udev/rules.d"
+)
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/README.md"
+        "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
+        "${CMAKE_CURRENT_SOURCE_DIR}/NOTICE"
+    DESTINATION "${CMAKE_INSTALL_DOCDIR}"
+)
+
+set(CPACK_GENERATOR "DEB")
+set(CPACK_PACKAGING_INSTALL_PREFIX "/usr")
+set(CPACK_OUTPUT_FILE_PREFIX "${CMAKE_CURRENT_SOURCE_DIR}/dist")
+set(CPACK_PACKAGE_NAME "${APP_DISPLAY_NAME}")
+set(CPACK_PACKAGE_VENDOR "${APP_MAINTAINER}")
+set(CPACK_PACKAGE_CONTACT "${APP_MAINTAINER}")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "${APP_PACKAGE_DESCRIPTION}")
+set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
+set(CPACK_PACKAGE_FILE_NAME "${APP_DISPLAY_NAME}_${PROJECT_VERSION}_${APP_DEBIAN_REVISION}_${APP_DEBIAN_ARCHITECTURE}")
+set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE")
+
+string(TOLOWER "${APP_DISPLAY_NAME}" APP_DEBIAN_PACKAGE_NAME)
+string(REGEX REPLACE "[^a-z0-9+.-]" "-" APP_DEBIAN_PACKAGE_NAME "${APP_DEBIAN_PACKAGE_NAME}")
+set(CPACK_DEBIAN_PACKAGE_NAME "${APP_DEBIAN_PACKAGE_NAME}")
+set(CPACK_DEBIAN_PACKAGE_VERSION "${PROJECT_VERSION}")
+set(CPACK_DEBIAN_PACKAGE_RELEASE "${APP_DEBIAN_REVISION}")
+set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "${APP_DEBIAN_ARCHITECTURE}")
+set(CPACK_DEBIAN_PACKAGE_MAINTAINER "${APP_MAINTAINER}")
+set(CPACK_DEBIAN_PACKAGE_SECTION "utils")
+set(CPACK_DEBIAN_PACKAGE_PRIORITY "optional")
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "libc6, libstdc++6, libgcc-s1, libfreetype6, libpng16-16, zlib1g, libusb-1.0-0")
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS OFF)
+set(CPACK_DEBIAN_PACKAGE_CONTROL_STRICT_PERMISSION TRUE)
+set(CPACK_DEBIAN_PACKAGE_CONTROL_EXTRA "${APP_POSTINST}")
+
+include(CPack)

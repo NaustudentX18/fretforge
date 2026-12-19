@@ -1,0 +1,89 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "linux-x86-64",
+      "displayName": "Linux desktop (Debug)",
+      "binaryDir": "${sourceDir}/build-desktop",
+      "cacheVariables": {
+        "USE_DESKTOP": "ON",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "FETCHCONTENT_SOURCE_DIR_LVGL": "$env{HOME}/.local/share/cpz/lvgl"
+      }
+    },
+    {
+      "name": "linux-x86-64-rel",
+      "displayName": "Linux desktop (Release)",
+      "inherits": "linux-x86-64",
+      "binaryDir": "${sourceDir}/build-desktop-rel",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "cp0-cross",
+      "displayName": "Cardputer Zero aarch64 (Debug)",
+      "binaryDir": "${sourceDir}/build-cpz",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/cp0-aarch64-linux-gnu.cmake",
+      "cacheVariables": {
+        "USE_DESKTOP": "OFF",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "FETCHCONTENT_SOURCE_DIR_LVGL": "$env{HOME}/.local/share/cpz/lvgl",
+        "CMAKE_C_COMPILER_LAUNCHER": "ccache",
+        "CMAKE_CXX_COMPILER_LAUNCHER": "ccache"
+      }
+    },
+    {
+      "name": "cp0-cross-rel",
+      "displayName": "Cardputer Zero aarch64 (Release)",
+      "inherits": "cp0-cross",
+      "binaryDir": "${sourceDir}/build-cpz-rel",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "cp0-cross-deb",
+      "displayName": "Cardputer Zero aarch64 Debian package",
+      "inherits": "cp0-cross-rel",
+      "binaryDir": "${sourceDir}/build-cpz-deb"
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "linux-x86-64",
+      "configurePreset": "linux-x86-64",
+      "jobs": 6
+    },
+    {
+      "name": "linux-x86-64-rel",
+      "configurePreset": "linux-x86-64-rel",
+      "jobs": 6
+    },
+    {
+      "name": "cp0-cross",
+      "configurePreset": "cp0-cross",
+      "jobs": 6
+    },
+    {
+      "name": "cp0-cross-rel",
+      "configurePreset": "cp0-cross-rel",
+      "jobs": 6
+    },
+    {
+      "name": "cp0-cross-deb",
+      "configurePreset": "cp0-cross-deb",
+      "targets": ["package"],
+      "jobs": 6
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "cp0-cross-package",
+      "steps": [
+        {"type": "configure", "name": "cp0-cross-deb"},
+        {"type": "build", "name": "cp0-cross-deb"}
+      ]
+    }
+  ]
+}

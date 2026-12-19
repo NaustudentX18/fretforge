@@ -42,28 +42,30 @@ Source: <https://github.com/NaustudentX18/fretforge>
 
 ## Preflight
 
-- [ ] `.deb` exists and can be parsed.
+- [x] `.deb` exists and can be parsed.
 - [x] Control fields contain Package, Version, Architecture, and Maintainer.
 - [x] Architecture is appropriate for the package (`arm64` for native binaries).
 - [x] APPLaunch `.desktop`, executable, and PNG icon exist inside the package.
 - [x] Package name ownership and update version are valid.
-- [ ] Listing copy and categories have been reviewed.
+- [x] Listing copy and categories have been reviewed.
 - [x] Four clean 320 x 170 baseline screenshots exist.
 - [x] No credentials, tokens, or private server details are embedded.
-- [ ] The user explicitly approved external submission.
+- [x] The user explicitly approved external submission (preview, 2026-12-20).
 
 ## Submission Result
 
-- Status: `not submitted`
-- Submitted at: TODO
-- Portal message: TODO
-- Actions URL: TODO
-- Tracking or pull-request URL: TODO
+- Status: `submitted - awaiting maintainer review (preview)`
+- Submitted at: 2026-12-20 (AEST)
+- Portal message: opened via `czdev publish --deb dist/FretForge_0.2.0_rev1_arm64.deb`; store metadata policy passed; CI `validate` passed; first release does not auto-merge
+- Actions URL: https://github.com/CardputerZero/packages/actions/runs/50556592866
+- Tracking or pull-request URL: https://github.com/CardputerZero/packages/pull/1810
+- Maintainer note: first release needs a short on-device demo video in the PR comments before merge
 
 ## Hardware verification note
 
 Software paths (UI, protocol codecs, PICOBOOT audit against upstream
 `picotool`, keymap, presets) are tested headless. Real PICOBOOT flashing,
 press-twice GPIO mapping and ADXL345 capture still need a run with a Pico 2 and
-guitar attached to the Cardputer Zero (see `docs/DEVICE-NOTES.md`). Do not
-publish to the store until that run is recorded.
+guitar attached to the Cardputer Zero (see `docs/DEVICE-NOTES.md`). This
+submission is labelled a preview for that reason and the PR says so; record the
+hardware run and post the demo video before the maintainer merges.

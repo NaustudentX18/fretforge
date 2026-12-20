@@ -17,20 +17,22 @@ DIY / Polybar-style Clone Hero guitar from a blank Raspberry Pi Pico 2 to ready:
 **Landing page:** https://naustudentx18.github.io/fretforge/
 **Source:** https://github.com/NaustudentX18/fretforge
 
-Status: **v0.2.0** — host tests pass, desktop + aarch64 builds and the Debian
+Status: **v0.2.1** — host tests pass, desktop + aarch64 builds and the Debian
 package are produced, 25 320×170 screens are rendered from the real LVGL app, and
 the PICOBOOT flasher is audited byte-for-byte against upstream `picotool`.
 Bundled firmware is the verified official YAGCC v0.58 site build (see `NOTICE`).
-Physical Pico 2 + guitar flashing, press-twice GPIO mapping and ADXL345 capture
-have **not** yet been exercised on a guitar attached to a Cardputer Zero — see
-[`docs/DEVICE-NOTES.md`](docs/DEVICE-NOTES.md).
+v0.2.1 fixes controller detection live on a Cardputer Zero: a YAGCC 0.58 Pico 2
+guitar enumerated over USB and the app showed it READY (see
+[`docs/DEVICE-NOTES.md`](docs/DEVICE-NOTES.md)). Physical PICOBOOT flashing,
+press-twice GPIO mapping and ADXL345 capture have **not** yet been exercised —
+see `docs/DEVICE-NOTES.md`.
 
 ## Install on Cardputer Zero
 
 ```bash
 # from the workspace
-scp dist/FretForge_0.2.0_rev1_arm64.deb fogo@fogoputer:/tmp/
-ssh fogo@fogoputer 'sudo dpkg -i /tmp/FretForge_0.2.0_rev1_arm64.deb'
+scp dist/FretForge_0.2.1_rev1_arm64.deb fogo@fogoputer:/tmp/
+ssh fogo@fogoputer 'sudo dpkg -i /tmp/FretForge_0.2.1_rev1_arm64.deb'
 ```
 
 The package installs:
@@ -194,7 +196,7 @@ cmake --build --preset linux-x86-64-rel
 # CPZ aarch64 Release + Debian package
 cpz-cmake --preset cp0-cross && cpz-cmake --build --preset cp0-cross-rel
 cpack --preset cp0-cross-deb
-# -> dist/FretForge_0.2.0_rev1_arm64.deb
+# -> dist/FretForge_0.2.1_rev1_arm64.deb
 
 # Host logic tests (protocol, UF2 pin, keymap, presets, sha256)
 scripts/run-tests.sh

@@ -231,10 +231,8 @@ bool UsbHandle::controlIn(uint8_t req, uint16_t value, uint16_t index, uint8_t* 
         return false;
     }
     if (got) *got = static_cast<uint16_t>(rc);
-    if (rc != len) {
-        if (err) *err = "short USB reply";
-        return false;
-    }
+    // Short replies are normal: YAGCC INFO returns 14 of 16 requested bytes and
+    // STATUS returns 64 of 96. Callers validate/parse using the got length.
     return true;
 }
 

@@ -85,6 +85,10 @@ bool PicobootFlasher::queryStatus(std::string& err) {
         err = e;
         return false;
     }
+    if (got != sizeof(st)) {
+        err = "PICOBOOT status short reply";
+        return false;
+    }
     err = std::string("PICOBOOT ") + statusName(st.code) + " (" + std::to_string(st.code) + ")";
     return st.code == 0;
 }

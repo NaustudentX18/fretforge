@@ -8,9 +8,9 @@ Source: <https://github.com/NaustudentX18/fretforge>
 
 ## Package
 
-- Debian package path: `dist/FretForge_0.2.0_rev1_arm64.deb` (built from `cp0-cross-deb`)
+- Debian package path: `dist/FretForge_0.2.1_rev1_arm64.deb` (built from `cp0-cross-deb`)
 - Package: `fretforge`
-- Version: `0.2.0-rev1`
+- Version: `0.2.1-rev1`
 - Architecture: `arm64`
 - Maintainer: Forest <forest@fretforge.local>
 - APPLaunch desktop path: `/usr/share/APPLaunch/applications/fretforge.desktop`
@@ -57,6 +57,7 @@ Source: <https://github.com/NaustudentX18/fretforge>
 - Status: `submitted - awaiting maintainer review (preview)`
 - Submitted at: 2026-12-20 (AEST)
 - Portal message: opened via `czdev publish --deb dist/FretForge_0.2.0_rev1_arm64.deb`; store metadata policy passed; CI `validate` passed; first release does not auto-merge
+- Pending: PR #1810 is still the 0.2.0-rev1 package. Re-submit 0.2.1 (fix: short USB control-IN replies accepted, so a YAGCC controller is detected) once the maintainer responds, or replace it with a fresh `czdev publish --deb dist/FretForge_0.2.1_rev1_arm64.deb`.
 - Actions URL: https://github.com/CardputerZero/packages/actions/runs/50556592866
 - Tracking or pull-request URL: https://github.com/CardputerZero/packages/pull/1810
 - Maintainer note: first release needs a short on-device demo video in the PR comments before merge

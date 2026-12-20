@@ -527,12 +527,12 @@ void DeviceService::runRealLoop() {
                     handle->controlOut(kVreqSave, 0, 1, nullptr, 0, &err, 2000);
                     // reload below via scan reset handled by poll loop? read now:
                     std::vector<uint8_t> cfgBuf(kCfgSize), extBuf(kExtSize);
-                    uint16_t got = 0;
-                    if (handle->controlIn(kVreqGetCfg, 0, 1, cfgBuf.data(), kCfgSize, &got, &err) &&
-                        handle->controlIn(kVreqGetExt, 0, 1, extBuf.data(), kExtSize, &got, &err)) {
+                    uint16_t gotCfg = 0, gotExt = 0;
+                    if (handle->controlIn(kVreqGetCfg, 0, 1, cfgBuf.data(), kCfgSize, &gotCfg, &err) &&
+                        handle->controlIn(kVreqGetExt, 0, 1, extBuf.data(), kExtSize, &gotExt, &err)) {
                         MainConfig c; ExtConfig e;
                         std::string perr;
-                        if (c.parse(cfgBuf.data(), kCfgSize, &perr) && e.parse(extBuf.data(), kExtSize, &perr)) {
+                        if (c.parse(cfgBuf.data(), gotCfg, &perr) && e.parse(extBuf.data(), gotExt, &perr)) {
                             std::lock_guard<std::mutex> lock(mutex_);
                             snap_.main_cfg = c; snap_.ext_cfg = e;
                             snap_.info.mode = c.usbMode();

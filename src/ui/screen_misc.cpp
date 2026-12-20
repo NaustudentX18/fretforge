@@ -582,7 +582,7 @@ void AboutScreen::build() {
     lv_obj_t* v = view_;
     ui::drawTitleBar(v, "About FretForge", "", true, "violet");
     ui::label(v, "FretForge", 10, 26, 300, ui::f16(), ui::accent());
-    ui::label(v, "v0.2.0 - Polybar guitar workshop", 10, 44, 300, ui::f12(), ui::text());
+    ui::label(v, "v0.2.1 - Polybar guitar workshop", 10, 44, 300, ui::f12(), ui::text());
     ui::label(v, "GPL-3.0 - open source for Cardputer Zero", 10, 61, 300, ui::f10(), ui::muted());
     ui::label(v, "Firmware: YAGCC 0.58 (c) Cr4zySh4rk - GPL-3.0", 10, 76, 300, ui::f10(), ui::muted());
     ui::label(v, "Hardware refs: Polybar System by Three Pieces", 10, 91, 300, ui::f10(), ui::muted());

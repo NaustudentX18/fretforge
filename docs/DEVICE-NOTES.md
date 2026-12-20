@@ -198,3 +198,40 @@ pull-downs, CC1/CC2 left open.
   ADXL345 capture, physical CPZ keypad. FogoPuter was offline on the tailnet
   (last seen 11h) and no Pico 2 was attached on omarchy at the time of writing,
   so the new .deb was NOT installed on the device in this session.
+
+
+## v0.2.1 — controller detection fix + first live hardware run (2026-12-20)
+
+- **Bug fixed (Muse diff, committed here):** `UsbHandle::controlIn` rejected any
+  control-IN transfer shorter than the requested length as "short USB reply".
+  Real YAGCC hardware returns short replies: `INFO` (0x30) returns 14 of 16
+  bytes and `STATUS` (0x31) returns 64 of 96, so the controller was never
+  picked up. Short replies are now accepted; callers validate with the `got`
+  length (`parseInfo` >= 12 B, `parseStatus` >= 55 B, and the full 96 B ext
+  block gated on `len >= kStatusLen`). `device_service` defaults-restore path
+  now parses with the received lengths (`gotCfg`/`gotExt`), `picoboot`
+  `queryStatus` rejects a truly short status (got != sizeof(st)), and the
+  wizard mapping mask is now polarity-correct and edge-based
+  (`pressed = (~mask) & pinMask`, `mapPrevMask_ = pressed`).
+- **Clean rebuild from scratch:** `cpz-cmake --preset cp0-cross-deb` +
+  `--build --preset cp0-cross-deb` after removing `build-cpz*`,
+  `build-desktop`, `build-tests` and old `dist/*.deb`. Host tests all pass
+  (`test_protocol`, `test_keymap`, `test_presets`). 25 screenshots re-rendered.
+- **Package:** `dist/FretForge_0.2.1_rev1_arm64.deb` (1,339,092 B, sha256
+  `60a8982e0e376fe18dd0b784262e39fdf8d80e5168a762556164018eb3913db6`), aarch64, contains the fix and the v0.2.1 about label.
+- **Installed on FogoPuter** (`sudo dpkg -i`, `dpkg -l` = `ii 0.2.1-rev1`),
+  `/usr/bin/fretforge` 2,040,152 B, binary has the new string
+  "PICOBOOT status short reply".
+- **First live hardware detection:** with the YAGCC guitar attached
+  (`lsusb` `1209:0004`, `YAGCC Guitar`, Pico 2, firmware 0.58), the running
+  app held `/dev/bus/usb/001/006` and the framebuffer showed
+  "Polybar Guitar / YAGCC 0.58 - Pico 2 - Auto / Setup 3/5 / READY".
+  Live framebuffer capture: `/tmp/fb_live.png` (320x170, non-blank).
+  Note: APPLaunch also holds `/dev/fb0`; stop `APPLaunch.service` (user unit)
+  before manual framebuffer runs, or the screen reads all-zero.
+- **Still untested on real hardware:** PICOBOOT flash from the CPZ to a Pico 2,
+  press-twice GPIO mapping, ADXL345 tilt capture, physical CPZ keypad,
+  full XInput/HID verification in a game.
+- **Store:** PR CardputerZero/packages#1810 still carries 0.2.0-rev1; re-submit
+  0.2.1 via `czdev publish --deb dist/FretForge_0.2.1_rev1_arm64.deb` after the
+  maintainer responds (or close/replace it).

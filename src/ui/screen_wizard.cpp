@@ -546,7 +546,7 @@ void WizardScreen::startMapping(int startIdx) {
     mapConflictWait_ = false;
     mapError_.clear();
     const auto& st = app_.snap().status;
-    mapPrevMask_ = st.valid ? st.mask : 0xFFFFFFFFu;
+    mapPrevMask_ = st.valid ? ((~st.mask) & ((1u << kNumDigitalPins) - 1u)) : 0xFFFFFFFFu;
     refresh();
 }
 
@@ -571,7 +571,7 @@ void WizardScreen::mappingTick() {
     if (mapWaitReleasePin_ >= 0) {
         if ((pressed & (1u << mapWaitReleasePin_)) == 0) {
             mapWaitReleasePin_ = -1;
-            mapPrevMask_ = st.mask;
+            mapPrevMask_ = pressed;
             if (mapConflictWait_) {
                 mapConflictWait_ = false;
                 mapError_.clear();
@@ -586,7 +586,7 @@ void WizardScreen::mappingTick() {
         return;
     }
     const uint32_t newly = pressed & ~mapPrevMask_;
-    mapPrevMask_ = st.mask;
+    mapPrevMask_ = pressed;
     if (!newly) return;
     const int pin = __builtin_ctz(newly);
     const std::string owner = pinOwner(cfg, pin, mapIdx_);

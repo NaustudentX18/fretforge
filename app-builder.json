@@ -1,7 +1,7 @@
 {
   "app_name": "FretForge",
   "package_name": "fretforge",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Polybar / DIY guitar controller workshop for Cardputer Zero",
   "store": {
     "summary": "Flash and configure DIY Pico guitar controllers from Cardputer Zero",

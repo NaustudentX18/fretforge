@@ -48,7 +48,7 @@
             <a class="btn btn-ghost" href="#screenshots">See the 320x170 screens</a>
           </div>
           <ul class="badges" aria-label="Project facts">
-            <li><b>v0.2.0</b> release</li>
+            <li><b>v0.2.1</b> release</li>
             <li><b>YAGCC 0.58</b> pinned sha256</li>
             <li><b>6 + 6 + 2</b> one-tap presets</li>
             <li><b>GPL-3.0</b> open source</li>
@@ -371,14 +371,14 @@
           <article class="install-card">
             <div class="install-top">
               <h3>Debian package</h3>
-              <span class="pill pill-live">v0.2.0</span>
+              <span class="pill pill-live">v0.2.1</span>
             </div>
             <p>Built with the CardputerZero cross preset. The package installs the binary, APPLaunch entry, icon, udev rule and the bundled YAGCC v0.58 images.</p>
             <p class="cmd-label">Build</p>
             <pre><code>cpz-cmake --preset cp0-cross-deb
 cpz-cmake --build --preset cp0-cross-deb</code></pre>
             <p class="cmd-label">Install on device</p>
-            <pre><code>sudo dpkg -i FretForge_0.2.0_rev1_arm64.deb
+            <pre><code>sudo dpkg -i FretForge_0.2.1_rev1_arm64.deb
 systemctl --user restart APPLaunch.service</code></pre>
             <p>A copy is produced in <code>dist/</code>. Stop <code>APPLaunch.service</code> before manual framebuffer runs and start it again afterwards.</p>
           </article>
@@ -594,7 +594,7 @@ scripts/run-tests.sh</code></pre>
               <li>Map the nine physical controls with the press-twice wizard and verify each GPIO.</li>
               <li>Capture the ADXL345 tilt axis and verify Star Power in Clone Hero or YARG.</li>
               <li>Verify the physical tca8418 keypad and APPLaunch launch.</li>
-              <li>Install the v0.2.0 package on the device and update <code>DEVICE-NOTES.md</code>.</li>
+              <li>Install the v0.2.1 package on the device and update <code>DEVICE-NOTES.md</code>.</li>
             </ul>
           </article>
 
@@ -621,7 +621,7 @@ scripts/run-tests.sh</code></pre>
             </ul>
           </article>
         </div>
-        <p class="roadmap-foot">Current release: <strong>v0.2.0</strong>. The hardware sign-off run is the next milestone; the v0.2.0 package is built and verified on the host, not yet installed on a Cardputer Zero.</p>
+        <p class="roadmap-foot">Current release: <strong>v0.2.1</strong>. The v0.2.1 package is installed on a Cardputer Zero and detects a live YAGCC 0.58 Pico 2 guitar; the remaining hardware steps (PICOBOOT flash, GPIO map, ADXL345 tilt) are the next milestone.</p>
       </div>
     </section>
   </main>
